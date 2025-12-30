@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "MD to PDF",
+  "version": "0.1.0",
+  "description": "Convert Markdown content to high-quality PDF files",
+  "permissions": [
+    "activeTab",
+    "offscreen",
+    "downloads",
+    "storage",
+    "notifications",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://github.com/*",
+    "*://gist.github.com/*",
+    "*://reddit.com/*",
+    "*://*.reddit.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://github.com/*",
+        "*://gist.github.com/*",
+        "*://reddit.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "js": ["src/content/content-script.ts"],
+      "run_at": "document_idle"
+    }
+  ]
+}

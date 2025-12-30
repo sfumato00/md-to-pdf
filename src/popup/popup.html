@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>MD to PDF</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MD to PDF</h1>
+      <p class="subtitle">Convert Markdown to PDF</p>
+    </header>
+
+    <div class="editor">
+      <textarea id="markdown-input" placeholder="Paste or type Markdown here...
+
+# Example
+This is **bold** and this is *italic*.
+
+- List item 1
+- List item 2
+
+```javascript
+console.log('Hello, world!');
+```
+"></textarea>
+    </div>
+
+    <div class="preview-section">
+      <h3>Preview</h3>
+      <div id="preview-content" class="preview"></div>
+    </div>
+
+    <footer>
+      <button id="generate-pdf" class="primary">Generate PDF</button>
+      <div id="status" class="status"></div>
+    </footer>
+  </div>
+  <script src="popup.ts" type="module"></script>
+</body>
+</html>
