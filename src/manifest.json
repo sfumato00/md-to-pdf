@@ -15,7 +15,8 @@
     "*://github.com/*",
     "*://gist.github.com/*",
     "*://reddit.com/*",
-    "*://*.reddit.com/*"
+    "*://*.reddit.com/*",
+    "*://*.google.com/*"
   ],
   "background": {
     "service_worker": "src/background/service-worker.ts",

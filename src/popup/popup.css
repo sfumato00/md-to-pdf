@@ -153,6 +153,37 @@ header h1 {
   font-style: italic;
 }
 
+/* Table styles for preview */
+.preview .markdown-body table {
+  border-spacing: 0;
+  border-collapse: collapse;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.preview .markdown-body table tr {
+  background-color: #ffffff;
+  border-top: 1px solid #c6cbd1;
+}
+
+.preview .markdown-body table tr:nth-child(2n) {
+  background-color: #f6f8fa;
+}
+
+.preview .markdown-body table th,
+.preview .markdown-body table td {
+  padding: 6px 13px;
+  border: 1px solid #dfe2e5;
+}
+
+.preview .markdown-body table th {
+  font-weight: 600;
+}
+
 footer {
   padding: 16px 20px;
   border-top: 1px solid #eee;

@@ -92,3 +92,19 @@ export function getFullHTMLDocument(
 </html>
   `.trim();
 }
+
+/**
+ * Extract a suitable title/filename from Markdown content
+ * Looks for the first H1 header (# Title)
+ */
+export function extractTitleFromMarkdown(markdown: string): string | null {
+  // Match first H1 header: start of line, optional whitespace, #, whitespace, capture text, end of line
+  const titleMatch = markdown.match(/^#\s+(.+)$/m);
+  
+  if (titleMatch && titleMatch[1]) {
+    // Return sanitized title (remove chars invalid in filenames)
+    return titleMatch[1].trim().replace(/[<>:"/\\|?*]/g, '');
+  }
+  
+  return null;
+}

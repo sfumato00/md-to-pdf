@@ -8,11 +8,11 @@
 
 ## Pre-Testing Setup
 
-- [ ] Extension built successfully: `npm run build`
-- [ ] No TypeScript errors: `npm run type-check`
-- [ ] Extension loaded in Chrome at `chrome://extensions/`
-- [ ] Developer mode enabled
-- [ ] Extension reloaded after latest changes
+- [x] Extension built successfully: `npm run build`
+- [x] No TypeScript errors: `npm run type-check`
+- [x] Extension loaded in Chrome at `chrome://extensions/`
+- [x] Developer mode enabled
+- [x] Extension reloaded after latest changes
 
 ## Basic Functionality Tests
 
@@ -31,7 +31,7 @@
 ### 3. Live Preview
 - [x] Type in text area → preview updates after ~300ms
 - [x] Preview shows "Preview will appear here..." when empty
-- [ ] Preview renders Markdown correctly:
+- [x] Preview renders Markdown correctly:
   - [x] Headings (h1, h2, h3)
   - [x] Bold text (**bold**)
   - [x] Italic text (*italic*)
@@ -56,22 +56,22 @@
 ## Advanced Tests
 
 ### 6. Service Worker
-- [ ] Open `chrome://extensions/` → click "service worker" link
-- [ ] Console shows "MD to PDF service worker loaded"
-- [ ] No errors in service worker console
-- [ ] Generate PDF and verify logs:
-  - [ ] `[PDF Generator] Starting PDF generation...`
-  - [ ] `[PDF Generator] Sending GENERATE_PDF message to offscreen...`
-  - [ ] `[PDF Generator] PDF generated successfully`
-  - [ ] `[Download PDF] Converting blob to base64...`
-  - [ ] `[Download PDF] PDF download started, ID: X`
+- [x] Open `chrome://extensions/` → click "service worker" link
+- [x] Console shows "MD to PDF service worker loaded"
+- [x] No errors in service worker console
+- [x] Generate PDF and verify logs:
+  - [x] `[PDF Generator] Starting PDF generation...`
+  - [x] `[PDF Generator] Sending GENERATE_PDF message to offscreen...`
+  - [x] `[PDF Generator] PDF generated successfully`
+  - [x] `[Download PDF] Converting blob to base64...`
+  - [x] `[Download PDF] PDF download started, ID: X`
 - [ ] Verify NO DevTools Protocol errors (e.g., "Page.printToPDF wasn't found")
 
 ### 7. Content Script (GitHub Detection)
 - [x] Navigate to any GitHub repository README
-- [ ] Extension badge shows "MD" on the icon
+- [x] Extension badge shows "MD" on the icon
 - [x] Right-click page → "Convert Markdown to PDF" appears
-- [ ] Click context menu → PDF downloads
+- [x] Click context menu → PDF downloads
 - [ ] PDF contains the GitHub README content
 
 ### 8. Offscreen Document

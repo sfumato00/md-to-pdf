@@ -90,10 +90,19 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
       if (response?.content) {
         console.log('Received Markdown content from tab');
 
+        // Determine filename from tab title or content
+        let filename = 'page-content.pdf';
+        if (tab.title) {
+          const sanitizedTitle = tab.title.replace(/[<>:"/\\|?*]/g, '').trim();
+          if (sanitizedTitle) {
+            filename = `${sanitizedTitle}.pdf`;
+          }
+        }
+
         // Generate PDF from detected content
         const options: PDFGenerationOptions = {
           markdown: response.content,
-          filename: 'page-content.pdf',
+          filename,
           theme: 'github',
         };
 

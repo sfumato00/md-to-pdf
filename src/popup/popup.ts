@@ -1,5 +1,5 @@
 // Popup UI Logic
-import { convertMarkdownToHTML } from '../lib/markdown-converter';
+import { convertMarkdownToHTML, extractTitleFromMarkdown } from '../lib/markdown-converter';
 
 const input = document.getElementById('markdown-input') as HTMLTextAreaElement;
 const preview = document.getElementById('preview-content') as HTMLDivElement;
@@ -50,13 +50,17 @@ generateBtn.addEventListener('click', () => {
   status.textContent = 'Processing...';
   status.className = 'status info';
 
+  // Determine filename from content or default
+  const title = extractTitleFromMarkdown(markdown);
+  const filename = title ? `${title}.pdf` : 'document.pdf';
+
   // Send message to service worker
   chrome.runtime.sendMessage(
     {
       type: 'CONVERT_MARKDOWN',
       payload: {
         markdown,
-        filename: 'document.pdf'
+        filename
       }
     },
     (response) => {
